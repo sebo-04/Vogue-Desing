@@ -1,7 +1,21 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import bgImage from './assets/background.png';
 const ServicesPage = () => {
   const [activeCard, setActiveCard] = useState(null);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('translate', 'no');
+    document.documentElement.classList.add('notranslate');
+
+    let metaGoogle = document.querySelector('meta[name="google"]');
+    if (!metaGoogle) {
+      metaGoogle = document.createElement('meta');
+      metaGoogle.name = 'google';
+      document.head.appendChild(metaGoogle);
+    }
+    metaGoogle.content = 'notranslate';
+  }, []);
+
   const services = [
     {
       id: 'presentations',
@@ -194,7 +208,7 @@ const ServicesPage = () => {
   return (
     <>
       <style>{`
-        * {
+- {
           box-sizing: border-box;
           margin: 0;
           padding: 0;
@@ -241,6 +255,9 @@ const ServicesPage = () => {
       `}</style>
       <div
         dir="rtl"
+        lang="ar"
+        translate="no"
+        className="notranslate"
         style={{
           height: '100vh',
           width: '100vw',
@@ -348,7 +365,17 @@ const ServicesPage = () => {
               );
             })}
           </section>
-          <footer style={{ paddingTop: '4px' }}>
+          <footer style={{ paddingTop: '4px', textAlign: 'center' }}>
+            <p
+              style={{
+                fontSize: 'clamp(0.72rem, 1.65vh, 0.84rem)',
+                color: '#e2e8f0',
+                marginBottom: '8px',
+                lineHeight: 1.35,
+              }}
+            >
+              اضغط على الايقونات للذهاب لمواقع التواصل الاجتماعي الخاصة بنا
+            </p>
             <div
               dir="ltr"
               style={{
